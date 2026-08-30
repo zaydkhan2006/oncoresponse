@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=68,<81"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,3 +8,13 @@ version = "0.1.0"
 description = "Leakage-aware cancer drug-sensitivity prediction"
 readme = "README.md"
 requires-python = ">=3.10"
+dependencies = [
+    "matplotlib>=3.8,<4",
+    "numpy>=1.26.4,<2",
+    "pandas>=2.1.4,<3",
+    "PyTDC==1.1.15",
+    "setuptools>=68,<81",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
