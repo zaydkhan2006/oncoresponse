@@ -15,6 +15,7 @@ dependencies = [
     "pandas>=2.1.4,<3",
     "pyarrow>=12",
     "PyTDC==1.1.15",
+    "rdkit>=2023.9.5,<2024.3.1",
     "scikit-learn>=1.4,<2",
     "setuptools>=68,<81",
 ]
