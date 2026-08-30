@@ -11,7 +11,9 @@ requires-python = ">=3.10"
 dependencies = [
     "matplotlib>=3.8,<4",
     "numpy>=1.26.4,<2",
+    "openpyxl>=3.1,<4",
     "pandas>=2.1.4,<3",
+    "pyarrow>=12",
     "PyTDC==1.1.15",
     "setuptools>=68,<81",
 ]

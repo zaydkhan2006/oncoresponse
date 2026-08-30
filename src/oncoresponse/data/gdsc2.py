@@ -2,6 +2,7 @@
 
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 from pandas.api.types import is_numeric_dtype
 from tdc.multi_pred import DrugRes
@@ -46,3 +47,9 @@ def load_gdsc2(cache_dir: str | Path = "data/raw/tdc") -> pd.DataFrame:
     frame = dataset.get_data()
     validate_gdsc2(frame)
     return frame
+
+
+def load_gdsc2_gene_symbols(cache_dir: str | Path = "data/raw/tdc") -> np.ndarray:
+    """Return TDC's gene symbols in expression-vector feature order."""
+    dataset = DrugRes(name="GDSC2", path=str(cache_dir))
+    return dataset.get_gene_symbols()

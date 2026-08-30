@@ -38,6 +38,24 @@ def test_load_gdsc2_returns_complete_dataframe(monkeypatch, tmp_path, gdsc2_fram
     assert calls == {"name": "GDSC2", "path": str(tmp_path), "get_data": True}
 
 
+def test_load_gdsc2_gene_symbols_preserves_tdc_order(monkeypatch, tmp_path):
+    expected = np.array(["TP53", "KRAS"], dtype=object)
+
+    class StubDrugRes:
+        def __init__(self, *, name, path):
+            assert name == "GDSC2"
+            assert path == str(tmp_path)
+
+        def get_gene_symbols(self):
+            return expected
+
+    monkeypatch.setattr(gdsc2, "DrugRes", StubDrugRes)
+
+    result = gdsc2.load_gdsc2_gene_symbols(tmp_path)
+
+    assert result is expected
+
+
 def test_validate_gdsc2_accepts_core_invariants(gdsc2_frame):
     gdsc2.validate_gdsc2(gdsc2_frame)
     assert not gdsc2_frame.empty
